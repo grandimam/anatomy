@@ -65,8 +65,13 @@ def norm_email(s) -> str:
 
 
 def norm_phone(s) -> str:
-    digits = re.sub(r"\D", "", str(s) if s is not None else "")
-    return digits[-10:]
+    """Compare national significant numbers: '+31 (0)6 58402365', '+31 6 58402365'
+    and '06 58402365' are the same phone. Drop a parenthesised trunk '(0)' and
+    compare the last 9 digits, so international vs national formatting (with or
+    without the trunk 0) doesn't count as an error."""
+    text = re.sub(r"\(\s*0\s*\)", "", str(s) if s is not None else "")
+    digits = re.sub(r"\D", "", text)
+    return digits[-9:]
 
 
 def norm_url(s) -> str:

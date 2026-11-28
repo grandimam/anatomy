@@ -7,9 +7,25 @@ mapped into the normalized record in [`bench/SCHEMA.md`](../SCHEMA.md).
 |---|---|---|---|---|
 | [OpenResume](https://github.com/xitanggg/open-resume) | commit `4f8255a2c763479837f69f1dccf2a3338730cd79` (2024-10-29, HEAD of `main`) | its own TypeScript parser, unmodified, bundled with esbuild and run by Node | `pdf` | `bench/adapters/openresume.py` |
 | [pyresparser](https://github.com/OmkarPathak/pyresparser) | 1.0.6 (PyPI, last release) | isolated Python 3.8 venv with spaCy 2.3.9 | `pdf`, `docx` | `bench/adapters/pyresparser.py` |
+| [GATE ResumeParser](https://github.com/gogsbread/ResumeParser) | commit `3f225133` (code from 2015) | its prebuilt jar + GATE 8/ANNIE + Tika on Java 21 (`--add-opens` flags only), persistent worker | `pdf`, `docx`, `txt` | `bench/adapters/gate_resumeparser.py` ([notes](gate_resumeparser/README.md)) |
+| [Huly Rekoni](https://github.com/hcengineering/platform/tree/develop/services/rekoni) | commit `74e6e5d5` | Huly's resume-recognition service code, unmodified, esbuild bundle in Node | `pdf`, `docx` | `bench/adapters/rekoni.py` ([notes](rekoni/README.md)) |
+| [Horilla](https://github.com/horilla-opensource/horilla) | commit `6c15617b` (2.4.0) | `extract_info()` and helpers extracted verbatim via `ast`; PyMuPDF + spaCy `en_core_web_sm` venv | `pdf` | `bench/adapters/horilla.py` ([notes](horilla/README.md)) |
+| [FreeATS](https://github.com/freeats/freeats) | commit `4b4e696c` | the app's own `Candidates::UpdateFromCV` + `CVParser`, Ruby, gems pinned to its lockfile | `pdf` | `bench/adapters/freeats.py` ([notes](freeats/README.md)) |
+| [OpenATS (chamals3n4)](https://github.com/chamals3n4/OpenATS): CV text | commit `8f3f56cc` | its `cv-text` module (unpdf + heuristics) via the backend's worker path | `pdf` | `bench/adapters/openats_cvtext.py` ([notes](openats_cvtext/README.md)) |
+| OpenATS (chamals3n4): Gemini analysis | commit `8f3f56cc` | its `ParsedCvWithGemini()` prompt verbatim, `gemini-3-flash-preview`; **needs `GEMINI_API_KEY`** | `pdf` | `bench/adapters/openats_gemini.py` ([notes](openats_gemini/README.md)) |
+| [OpenATS (academy-ux)](https://github.com/academy-ux/openats) | commit `b407837a` | its text extraction + OCR + LLM parse pipeline verbatim; **needs `GROQ_API_KEY`** (or any OpenAI-compatible endpoint) | `pdf`, `docx`, `txt` | `bench/adapters/openats_llm.py` ([notes](openats_llm/README.md)) |
+| [Resume Matcher](https://github.com/srbhr/resume-matcher) | commit `959e4587` (v1.4.0) | its MarkItDown conversion + LLM parse (LiteLLM, Groq `gpt-oss-20b`) verbatim; **needs `GROQ_API_KEY`** | `pdf`, `docx` | `bench/adapters/resume_matcher.py` ([notes](resume_matcher/README.md)) |
 
-Third-party code lives only in gitignored directories (`openresume/vendor/`,
-`openresume/node_modules/`, `pyresparser/.venv/`).
+Not runnable: **OpenCATS** sends resumes to a hosted SOAP service
+(`soap.resfly.com`) that no longer resolves, and **Odoo** resume digitization is
+an Enterprise feature backed by Odoo's paid, proprietary IAP OCR service.
+
+API keys for the LLM-based baselines go in `bench/.env` (gitignored, loaded by
+`bench/adapters/__init__.py`). Without keys, those adapters report themselves
+unavailable and the runner skips them.
+
+Third-party code lives only in gitignored directories (`*/vendor/`,
+`*/node_modules/`, `*/.venv/`).
 
 ## Setup
 

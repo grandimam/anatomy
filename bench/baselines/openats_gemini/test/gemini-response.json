@@ -1,0 +1,12 @@
+{
+  "documentType": "resume",
+  "isCvOrResume": true,
+  "confidence": 0.97,
+  "rationale": ["Has contact details, work history and a skills section", "Written about one candidate"],
+  "listedSkills": ["Python", "Go", "PostgreSQL", "Kubernetes", "python"],
+  "projectTechnologies": ["Redis", "gRPC"],
+  "impliedSkills": ["Git"],
+  "certifications": ["AWS Certified Solutions Architect - Associate"],
+  "totalExperienceYears": 8.5,
+  "jobLevel": "senior"
+}

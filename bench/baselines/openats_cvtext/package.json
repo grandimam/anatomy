@@ -1,0 +1,12 @@
+{
+  "name": "openats-cvtext-baseline-runner",
+  "private": true,
+  "description": "Minimal runtime for running OpenATS's deterministic CV reader (backend/src/modules/candidate/cv-text, vendor/OpenATS) from Node. unpdf is pinned to the version in OpenATS's pnpm-lock.yaml at the pinned commit.",
+  "type": "module",
+  "dependencies": {
+    "unpdf": "1.9.1"
+  },
+  "devDependencies": {
+    "esbuild-wasm": "0.24.2"
+  }
+}
