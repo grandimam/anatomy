@@ -1,0 +1,17 @@
+{
+  "name": "openresume-baseline-runner",
+  "private": true,
+  "description": "Minimal runtime for running OpenResume's parser (vendor/open-resume) from Node. Versions of OpenResume's own deps are copied from its package-lock.json at the pinned commit.",
+  "type": "module",
+  "dependencies": {
+    "pdfjs-dist": "3.7.107",
+    "@reduxjs/toolkit": "1.9.5",
+    "immer": "9.0.21",
+    "redux": "4.2.1",
+    "redux-thunk": "2.4.2",
+    "reselect": "4.1.8"
+  },
+  "devDependencies": {
+    "esbuild-wasm": "0.24.2"
+  }
+}

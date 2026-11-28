@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+.DS_Store
+# benchmark artifacts
+bench/corpus/
+bench/results/
+bench/baselines/**/vendor/
+bench/baselines/**/node_modules/
+bench/corpus_holdout/
+bench/results_holdout/

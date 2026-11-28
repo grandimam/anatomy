@@ -1,0 +1,39 @@
+[project]
+name = "anatomy"
+version = "0.1.0"
+description = "Layout-aware, deterministic, self-hostable resume parsing engine."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "pypdfium2>=4.30",
+    "python-docx>=1.1",
+    "phonenumbers>=8.13",
+    "pydantic>=2.6",
+    "numpy>=1.26",
+    "rapidfuzz>=3.6",
+]
+
+[project.optional-dependencies]
+ocr = ["pytesseract>=0.3.10", "pillow>=10"]
+
+[project.scripts]
+anatomy = "anatomy.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+bench = ["faker>=25", "scipy>=1.12", "jinja2>=3.1", "tabulate>=0.9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/anatomy"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
