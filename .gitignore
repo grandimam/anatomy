@@ -14,3 +14,8 @@ bench/baselines/**/vendor/
 bench/baselines/**/node_modules/
 bench/corpus_holdout/
 bench/results_holdout/
+# local secrets for LLM-based baselines
+bench/.env
+bench/results_*/
+bench/results_all*.md
+bench/results_all*.log
