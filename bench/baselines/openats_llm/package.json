@@ -1,0 +1,20 @@
+{
+  "name": "openats-llm-baseline-runner",
+  "private": true,
+  "description": "Minimal runtime for running academy-ux/openats's resume text extraction (src/server/text, src/server/ocr) and LLM resume parser (src/server/resume-parse) from Node (vendor/openats). Versions are those in openats's package-lock.json at the pinned commit. The overrides pin the transitive packages npm would otherwise resolve differently from that lockfile (@napi-rs/canvas is optional and not installed).",
+  "type": "module",
+  "dependencies": {
+    "unpdf": "1.8.1",
+    "pdfjs-dist": "6.1.200",
+    "tesseract.js": "7.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "word-extractor": "1.0.4"
+  },
+  "devDependencies": {
+    "esbuild-wasm": "0.24.2"
+  },
+  "overrides": {
+    "wasm-feature-detect": "1.9.0",
+    "@napi-rs/canvas": "0.1.80"
+  }
+}

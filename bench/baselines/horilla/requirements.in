@@ -1,0 +1,10 @@
+# Direct dependencies of Horilla's resume-parsing code (recruitment/views/views.py), with the
+# version specifiers copied from Horilla's requirements.txt at the pinned commit.
+# requirements.txt is the exact environment resolved from this file (uv pip compile, Python 3.12).
+PyMuPDF>=1.28.2,<2
+spacy>=3.8.16,<3.9
+preshed==3.0.13
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+phonenumbers==9.0.39
+pycountry==24.6.1
+python-dateutil==2.9.0.post0

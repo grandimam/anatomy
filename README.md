@@ -78,17 +78,24 @@ scripts/bench.sh --all                       # tests + benchmark + deltas vs his
 ### Results (held-out corpus, 120 documents, 8 templates)
 
 The held-out corpus uses a seed that was never inspected while developing.
+Every competitor runs its own upstream code at a pinned commit (see
+[`bench/baselines/README.md`](bench/baselines/README.md)).
 
-| | anatomy | OpenResume | pyresparser |
-|---|---:|---:|---:|
-| **Overall, all formats** | **94.7** | 25.9 | 5.6 |
-| **Overall, PDF only** (fair to PDF-only parsers) | **93.3** | 39.0 | 6.3 |
-| Contact (name, email, phone, location, links) | 97.7 | 19.5 | 20.9 |
-| Experience fields | 94.7 | 19.4 | 3.8 |
-| Experience entry F1 | 92.7 | 24.7 | 0.0 |
-| Education fields | 90.4 | 17.5 | 3.0 |
-| Skills F1 | 95.3 | 41.8 | 11.8 |
-| Mean latency per document | 37 ms | 24 ms | 680 ms |
+| Parser | Overall (all formats) | Overall (PDF only) | Experience entry F1 | Education entry F1 |
+|---|---:|---:|---:|---:|
+| **anatomy** | **94.7** | **93.3** | **92.7** | **78.5** |
+| GATE ResumeParser (gogsbread) | 36.0 | 35.0 | 0.8 | 0.0 |
+| OpenATS (chamals3n4), CV-text module | 26.5 | 38.0 | 0.0 | 0.0 |
+| OpenResume | 25.9 | 39.0 | 24.7 | 16.3 |
+| Huly Rekoni | 6.2 | 6.9 | 0.0 | 0.0 |
+| pyresparser | 5.6 | 6.3 | 0.0 | 0.0 |
+| FreeATS | 5.4 | 8.4 | 0.0 | 0.0 |
+| Horilla | 5.0 | 8.0 | 0.0 | 0.0 |
+
+LLM-based parsers (academy-ux OpenATS, Resume Matcher, chamals3n4 OpenATS's
+Gemini analysis) are wired in but need API keys in `bench/.env`; they are not
+included above. OpenCATS (defunct hosted service) and Odoo (proprietary paid
+service) can't be run.
 
 Caveats, stated plainly:
 
@@ -97,8 +104,9 @@ Caveats, stated plainly:
   export look-alike, DOCX classic, DOCX layout table, plain text). A separate
   author wrote it without reading anatomy's code, but it is not a sample of
   real resumes. A labelled real-world set is the next step.
-- OpenResume reads only PDF and is designed for single-column English resumes,
-  so use the PDF-only row to compare like with like.
+- Several competitors read only PDF (OpenResume, Horilla, FreeATS, OpenATS),
+  so use the PDF-only column to compare like with like. Most ATS-embedded
+  parsers only extract contact details by design, which caps their overall score.
 - pyresparser is benchmarked as released. Its `college_name` lookup bug
   makes institution recall zero.
 

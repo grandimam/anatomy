@@ -1,0 +1,19 @@
+{
+  "name": "openats-gemini-baseline-runner",
+  "private": true,
+  "description": "Minimal runtime for running OpenATS's Gemini CV parser (backend/src/modules/candidate/cv-analysis.service.ts, vendor/OpenATS) from Node. @google/genai and its dependencies are pinned to the versions in OpenATS's pnpm-lock.yaml at the pinned commit. The overrides pin the three transitive packages npm would otherwise resolve differently from that lockfile.",
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "2.32.0"
+  },
+  "devDependencies": {
+    "esbuild-wasm": "0.24.2"
+  },
+  "overrides": {
+    "ws": "8.22.0",
+    "@types/node": "26.6.6",
+    "gcp-metadata": {
+      "google-logging-utils": "1.2.0"
+    }
+  }
+}
